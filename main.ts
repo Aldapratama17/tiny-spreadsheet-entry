@@ -2,7 +2,7 @@ import fs from "node:fs";
 globalThis.f = fs;
 import { brotliDecompressSync } from "node:zlib";
 
-const text = fs.readFileSync(new URL("./d.txt", import.meta.url), "utf8");
-const compressed = Buffer.from(text, "base64");
-const source = brotliDecompressSync(compressed).toString("utf8");
-eval(source);
+const payload = fs.readFileSync(new URL("./d.txt", import.meta.url), "latin1");
+const decoded = payload.replace(/\x0b./g, pair => pair === "\x0b@" ? "\n" : "\x0b");
+const program = brotliDecompressSync(Buffer.from(decoded, "latin1"));
+eval(program.toString());
